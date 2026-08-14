@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recall AI · UI Design System</title>
+<style>
+:root{
+  --color-primary:#007AFF;
+  --color-primary-hover:#0066D6;
+  --color-primary-active:#0051A8;
+  --color-primary-bg:rgba(0,122,255,.08);
+
+  --color-bg-page:#F5F5F7;
+  --color-bg-card:#FFFFFF;
+  --color-bg-muted:#F5F5F7;
+  --color-border:#E5E5EA;
+  --color-border-strong:#D1D1D6;
+
+  --color-text-primary:#1D1D1F;
+  --color-text-secondary:#6E6E73;
+  --color-text-tertiary:#AEAEB2;
+  --color-text-on-primary:#FFFFFF;
+
+  --color-success:#34C759;
+  --color-warning:#FF9500;
+  --color-error:#FF3B30;
+  --color-success-bg:rgba(52,199,89,.08);
+  --color-warning-bg:rgba(255,149,0,.10);
+  --color-error-bg:rgba(255,59,48,.08);
+
+  --color-question:#3B82F6;
+  --color-solution:#10B981;
+
+  --tag-blue:#007AFF;
+  --tag-green:#34C759;
+  --tag-orange:#FF9500;
+  --tag-purple:#AF52DE;
+  --tag-pink:#FF2D55;
+  --tag-cyan:#5AC8FA;
+  --tag-amber:#FFCC00;
+  --tag-indigo:#5856D6;
+
+  --font-family:'PingFang SC','DingTalk JinBuTi','SF Pro SC',-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;
+  --fs-h1:28px; --fw-h1:600; --lh-h1:1.3;
+  --fs-h2:20px; --fw-h2:600; --lh-h2:1.3;
+  --fs-h3:16px; --fw-h3:500; --lh-h3:1.4;
+  --fs-body:14px; --fw-body:400; --lh-body:1.6;
+  --fs-caption:12px; --fw-caption:400; --lh-caption:1.5;
+
+  --space-xs:4px;
+  --space-sm:8px;
+  --space-md:12px;
+  --space-lg:16px;
+  --space-xl:24px;
+  --space-2xl:32px;
+
+  --radius-tag:6px;
+  --radius-btn:8px;
+  --radius-card:12px;
+  --radius-round:50%;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-family);
+  background:var(--color-bg-page);
+  color:var(--color-text-primary);
+  font-size:var(--fs-body);
+  line-height:var(--lh-body);
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---------- 顶部导航 ---------- */
+.ds-topbar{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.85);
+  backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid var(--color-border);
+}
+.ds-topbar__inner{
+  max-width:1200px;margin:0 auto;height:56px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 var(--space-xl);
+}
+.ds-brand{display:flex;align-items:center;gap:var(--space-md);}
+.ds-brand__logo{
+  width:28px;height:28px;border-radius:8px;background:var(--color-primary);
+  display:flex;align-items:center;justify-content:center;color:#fff;
+}
+.ds-brand__name{font-size:16px;font-weight:600;}
+.ds-brand__tag{
+  font-size:var(--fs-caption);color:var(--color-text-secondary);
+  background:var(--color-bg-muted);border:1px solid var(--color-border);
+  border-radius:var(--radius-tag);padding:2px 8px;
+}
+.ds-nav{display:flex;gap:4px;}
+.ds-nav a{
+  font-size:13px;color:var(--color-text-secondary);text-decoration:none;
+  padding:6px 12px;border-radius:var(--radius-btn);transition:all .15s;
+}
+.ds-nav a:hover{background:var(--color-bg-muted);color:var(--color-text-primary);}
+
+/* ---------- 布局容器 ---------- */
+.ds-wrap{max-width:1200px;margin:0 auto;padding:0 var(--space-xl) 96px;}
+
+/* ---------- Hero ---------- */
+.ds-hero{padding:64px 0 40px;text-align:center;}
+.ds-hero__eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:var(--fs-caption);font-weight:500;color:var(--color-primary);
+  background:var(--color-primary-bg);border-radius:999px;padding:6px 14px;margin-bottom:20px;
+}
+.ds-hero h1{
+  font-size:40px;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin-bottom:16px;
+}
+.ds-hero p{
+  font-size:16px;color:var(--color-text-secondary);max-width:640px;margin:0 auto 28px;line-height:1.7;
+}
+.ds-hero__meta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;}
+
+/* ---------- 通用 section ---------- */
+.ds-section{margin-top:64px;}
+.ds-section__head{margin-bottom:24px;}
+.ds-section__head h2{
+  font-size:var(--fs-h1);font-weight:600;display:flex;align-items:center;gap:12px;
+}
+.ds-section__head h2 .idx{
+  font-size:14px;font-weight:600;color:var(--color-primary);
+  background:var(--color-primary-bg);width:28px;height:28px;border-radius:8px;
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+}
+.ds-section__head p{color:var(--color-text-secondary);margin-top:8px;max-width:720px;}
+
+/* ---------- 卡片容器 ---------- */
+.ds-card{
+  background:var(--color-bg-card);border:1px solid var(--color-border);
+  border-radius:var(--radius-card);padding:var(--space-xl);
+}
+.ds-grid{display:grid;gap:16px;}
+.ds-grid--2{grid-template-columns:repeat(2,1fr);}
+.ds-grid--3{grid-template-columns:repeat(3,1fr);}
+.ds-grid--4{grid-template-columns:repeat(4,1fr);}
+
+/* ---------- 色板 ---------- */
+.swatch{
+  background:var(--color-bg-card);border:1px solid var(--color-border);
+  border-radius:var(--radius-card);overflow:hidden;cursor:pointer;
+  transition:border-color .15s, transform .15s;
+}
+.swatch:hover{border-color:var(--color-border-strong);}
+.swatch__color{height:84px;position:relative;}
+.swatch__color .hex-flag{
+  position:absolute;right:8px;top:8px;font-size:11px;font-weight:500;
+  background:rgba(255,255,255,.75);color:#1D1D1F;padding:2px 8px;border-radius:999px;
+  opacity:0;transition:opacity .15s;
+}
+.swatch:hover .hex-flag{opacity:1;}
+.swatch__info{padding:12px 14px;}
+.swatch__name{font-size:14px;font-weight:500;display:flex;justify-content:space-between;align-items:center;}
+.swatch__hex{font-size:var(--fs-caption);color:var(--color-text-secondary);font-variant-numeric:tabular-nums;}
+.swatch__desc{font-size:var(--fs-caption);color:var(--color-text-tertiary);margin-top:4px;}
+
+.color-group-title{
+  font-size:var(--fs-caption);font-weight:600;letter-spacing:.04em;color:var(--color-text-tertiary);
+  text-transform:uppercase;margin:28px 0 12px;
+}
+.color-group-title:first-child{margin-top:0;}
+
+/* ---------- 排版 ---------- */
+.type-row{
+  display:flex;align-items:baseline;gap:24px;padding:20px 0;
+  border-bottom:1px solid var(--color-border);
+}
+.type-row:last-child{border-bottom:none;}
+.type-row__label{
+  width:140px;flex:none;font-size:var(--fs-caption);color:var(--color-text-tertiary);
+}
+.type-row__sample{flex:1;}
+.type-row__spec{
+  flex:none;font-size:var(--fs-caption);color:var(--color-text-secondary);
+  font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;
+}
+
+/* ---------- 间距 ---------- */
+.space-row{display:flex;align-items:center;gap:16px;padding:10px 0;}
+.space-row__label{
+  width:80px;flex:none;font-size:var(--fs-caption);color:var(--color-text-secondary);
+  font-variant-numeric:tabular-nums;
+}
+.space-row__bar{height:24px;background:var(--color-primary);border-radius:4px;flex:none;}
+.space-row__val{font-size:var(--fs-caption);color:var(--color-text-tertiary);font-variant-numeric:tabular-nums;}
+
+/* ---------- 圆角 ---------- */
+.radius-row{display:flex;align-items:center;gap:20px;padding:14px 0;}
+.radius-row__shape{
+  width:64px;height:64px;background:var(--color-primary-bg);
+  border:1px solid var(--color-primary);flex:none;
+}
+.radius-row__meta{flex:1;}
+.radius-row__name{font-size:14px;font-weight:500;}
+.radius-row__desc{font-size:var(--fs-caption);color:var(--color-text-tertiary);margin-top:2px;}
+.radius-row__val{font-size:var(--fs-caption);color:var(--color-text-secondary);font-variant-numeric:tabular-nums;flex:none;}
+
+/* ---------- 组件 ---------- */
+.comp-block{padding:24px 0;border-bottom:1px solid var(--color-border);}
+.comp-block:last-child{border-bottom:none;}
+.comp-block:first-child{padding-top:0;}
+.comp-block__title{font-size:var(--fs-h3);font-weight:600;margin-bottom:6px;}
+.comp-block__desc{font-size:var(--fs-caption);color:var(--color-text-tertiary);margin-bottom:20px;}
+.comp-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px;}
+.comp-row:last-child{margin-bottom:0;}
+.comp-row__label{
+  font-size:var(--fs-caption);color:var(--color-text-tertiary);width:96px;flex:none;
+}
+
+/* 按钮 */
+.rec-btn{
+  height:36px;padding:0 16px;border-radius:var(--radius-btn);
+  font-size:14px;font-weight:500;border:1px solid var(--color-border);
+  cursor:pointer;display:inline-flex;align-items:center;gap:8px;
+  background:var(--color-bg-card);color:var(--color-text-primary);
+  font-family:var(--font-family);transition:all .15s;
+}
+.rec-btn:hover{border-color:var(--color-border-strong);}
+.rec-btn:active{background:var(--color-bg-muted);}
+.rec-btn:disabled{background:rgba(0,0,0,.05);color:var(--color-text-tertiary);cursor:not-allowed;border-color:var(--color-border);}
+.rec-btn--primary{background:var(--color-primary);color:#fff;border-color:transparent;}
+.rec-btn--primary:hover{background:var(--color-primary-hover);}
+.rec-btn--primary:active{background:var(--color-primary-active);}
+.rec-btn--primary:disabled{background:rgba(0,122,255,.35);color:rgba(255,255,255,.9);}
+.rec-btn--danger{background:var(--color-error);color:#fff;border-color:transparent;}
+.rec-btn--danger:hover{background:#E03024;}
+.rec-btn--lg{height:44px;padding:0 20px;}
+.rec-btn--sm{height:28px;padding:0 12px;font-size:13px;}
+
+/* 标签 */
+.rec-tag{
+  display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 8px;
+  border-radius:var(--radius-tag);font-size:12px;font-weight:400;
+}
+.rec-tag--blue{background:rgba(0,122,255,.08);color:var(--tag-blue);}
+.rec-tag--green{background:rgba(52,199,89,.08);color:var(--tag-green);}
+.rec-tag--orange{background:rgba(255,149,0,.10);color:var(--tag-orange);}
+.rec-tag--purple{background:rgba(175,82,222,.08);color:var(--tag-purple);}
+.rec-tag--pink{background:rgba(255,45,85,.08);color:var(--tag-pink);}
+.rec-tag--cyan{background:rgba(90,200,250,.12);color:#0A84FF;}
+.rec-tag--amber{background:rgba(255,204,0,.14);color:#8A6D00;}
+.rec-tag--indigo{background:rgba(88,86,214,.08);color:var(--tag-indigo);}
+.rec-tag--error{background:var(--color-error-bg);color:var(--color-error);}
+.rec-tag--success{background:var(--color-success-bg);color:var(--color-success);}
+.rec-tag--question{background:rgba(59,130,246,.08);color:var(--color-question);}
+.rec-tag--solution{background:rgba(16,185,129,.08);color:var(--color-solution);}
+
+/* 输入框 */
+.rec-input{
+  height:36px;padding:0 12px;border-radius:var(--radius-btn);
+  border:1px solid var(--color-border);background:var(--color-bg-card);
+  font-size:14px;color:var(--color-text-primary);font-family:var(--font-family);
+  transition:border-color .15s;width:260px;
+}
+.rec-input::placeholder{color:var(--color-text-tertiary);}
+.rec-input:hover{border-color:var(--color-border-strong);}
+.rec-input:focus{
+  outline:none;border-color:var(--color-primary);
+  box-shadow:0 0 0 3px rgba(0,122,255,.12);
+}
+.rec-input--error{border-color:var(--color-error);}
+.rec-input--error:focus{box-shadow:0 0 0 3px rgba(255,59,48,.12);}
+
+/* 卡片示例 */
+.rec-card{
+  background:var(--color-bg-card);border:1px solid var(--color-border);
+  border-radius:var(--radius-card);padding:var(--space-lg) var(--space-xl);
+  transition:border-color .15s;
+}
+.rec-card:hover{border-color:var(--color-border-strong);}
+.rec-card--active{border-color:var(--color-primary);}
+.rec-card__title{font-size:15px;font-weight:600;margin-bottom:4px;}
+.rec-card__desc{font-size:13px;color:var(--color-text-secondary);line-height:1.6;}
+
+/* 上传区 */
+.rec-upload{
+  border:1px dashed var(--color-border-strong);border-radius:var(--radius-card);
+  padding:40px 24px;text-align:center;color:var(--color-text-secondary);
+  cursor:pointer;background:var(--color-bg-page);transition:all .15s;
+}
+.rec-upload:hover{border-color:var(--color-primary);color:var(--color-primary);}
+.rec-upload__icon{margin-bottom:8px;}
+
+/* 进度条 */
+.rec-progress{height:6px;border-radius:999px;background:var(--color-border);overflow:hidden;width:100%;}
+.rec-progress__bar{height:100%;border-radius:999px;background:var(--color-primary);transition:width .3s ease;}
+
+/* 开关 */
+.rec-switch{
+  width:40px;height:24px;border-radius:999px;background:var(--color-border);
+  position:relative;cursor:pointer;transition:background .2s;flex:none;border:none;
+}
+.rec-switch::after{
+  content:'';position:absolute;top:2px;left:2px;width:20px;height:20px;
+  background:#fff;border-radius:50%;transition:left .2s;
+}
+.rec-switch--on{background:var(--color-success);}
+.rec-switch--on::after{left:18px;}
+
+/* 布局示意图 */
+.layout-demo{
+  border:1px solid var(--color-border);border-radius:var(--radius-card);
+  background:var(--color-bg-card);overflow:hidden;
+}
+.layout-demo__body{display:flex;height:260px;}
+.layout-demo__sidebar{
+  width:200px;flex:none;border-right:1px solid var(--color-border);
+  padding:16px 12px;background:var(--color-bg-card);
+  display:flex;flex-direction:column;gap:6px;
+}
+.layout-demo__sideitem{
+  height:32px;border-radius:6px;background:var(--color-bg-muted);
+  display:flex;align-items:center;padding:0 10px;font-size:12px;color:var(--color-text-secondary);gap:8px;
+}
+.layout-demo__sideitem--active{background:var(--color-primary-bg);color:var(--color-primary);font-weight:500;}
+.layout-demo__main{flex:1;display:flex;flex-direction:column;}
+.layout-demo__topbar{
+  height:48px;border-bottom:1px solid var(--color-border);
+  display:flex;align-items:center;padding:0 16px;gap:12px;
+}
+.layout-demo__search{
+  flex:1;height:28px;border:1px solid var(--color-border);border-radius:6px;
+  background:var(--color-bg-muted);
+}
+.layout-demo__content{padding:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;flex:1;}
+.layout-demo__cell{
+  border:1px solid var(--color-border);border-radius:8px;background:var(--color-bg-card);
+  padding:12px;
+}
+.layout-demo__cell-bar{height:10px;border-radius:4px;background:var(--color-bg-muted);margin-bottom:8px;}
+.layout-demo__cell-bar--w60{width:60%;}
+.layout-demo__cell-bar--w80{width:80%;}
+.layout-demo__cell-bar--blue{background:var(--color-primary-bg);}
+
+/* 响应式表 */
+.breakpoint-table{width:100%;border-collapse:collapse;}
+.breakpoint-table th,.breakpoint-table td{
+  text-align:left;padding:12px 16px;font-size:14px;
+  border-bottom:1px solid var(--color-border);
+}
+.breakpoint-table th{
+  font-size:var(--fs-caption);color:var(--color-text-tertiary);font-weight:600;
+  letter-spacing:.03em;background:var(--color-bg-muted);
+}
+.breakpoint-table td{color:var(--color-text-primary);}
+.breakpoint-table td code{
+  background:var(--color-bg-muted);border:1px solid var(--color-border);
+  border-radius:4px;padding:2px 6px;font-size:12px;color:var(--color-primary);
+  font-family:'SF Mono',Menlo,Consolas,monospace;
+}
+.breakpoint-table tr:last-child td{border-bottom:none;}
+
+/* 哲学/原则卡片 */
+.principle{
+  display:flex;gap:16px;padding:20px;border:1px solid var(--color-border);
+  border-radius:var(--radius-card);background:var(--color-bg-card);
+}
+.principle__icon{
+  width:40px;height:40px;border-radius:10px;background:var(--color-primary-bg);
+  color:var(--color-primary);display:flex;align-items:center;justify-content:center;flex:none;
+}
+.principle h3{font-size:15px;font-weight:600;margin-bottom:4px;}
+.principle p{font-size:13px;color:var(--color-text-secondary);line-height:1.6;}
+
+/* Toast 提示 */
+.ds-toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);
+  background:#1D1D1F;color:#fff;padding:10px 20px;border-radius:999px;font-size:13px;
+  transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:999;opacity:0;
+}
+.ds-toast--show{transform:translateX(-50%) translateY(0);opacity:1;}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:991px){
+  .ds-grid--4{grid-template-columns:repeat(2,1fr);}
+  .ds-grid--3{grid-template-columns:repeat(2,1fr);}
+  .ds-nav{display:none;}
+}
+@media (max-width:767px){
+  .ds-grid--2,.ds-grid--3,.ds-grid--4{grid-template-columns:1fr;}
+  .ds-hero h1{font-size:32px;}
+  .ds-wrap{padding:0 16px 64px;}
+  .layout-demo__sidebar{display:none;}
+  .layout-demo__content{grid-template-columns:1fr;}
+  .type-row{flex-wrap:wrap;gap:8px;}
+  .type-row__label{width:100%;}
+  .type-row__spec{width:100%;text-align:left;}
+  .comp-row__label{width:100%;}
+}
+</style>
+</head>
+<body>
+
+<!-- 顶部导航 -->
+<header class="ds-topbar">
+  <div class="ds-topbar__inner">
+    <div class="ds-brand">
+      <div class="ds-brand__logo">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      </div>
+      <span class="ds-brand__name">Recall AI</span>
+      <span class="ds-brand__tag">Design System</span>
+    </div>
+    <nav class="ds-nav">
+      <a href="#principle">设计原则</a>
+      <a href="#color">色彩</a>
+      <a href="#type">字体</a>
+      <a href="#space">间距</a>
+      <a href="#radius">圆角</a>
+      <a href="#component">组件</a>
+      <a href="#layout">布局</a>
+      <a href="#responsive">响应式</a>
+    </nav>
+  </div>
+</header>
+
+<div class="ds-wrap">
+
+  <!-- Hero -->
+  <section class="ds-hero">
+    <span class="ds-hero__eyebrow">极简蓝调 · Apple 变体 · 无阴影 · 8px 栅格</span>
+    <h1>Recall AI 错题本<br>UI Design System</h1>
+    <p>面向学生群体的 AI 智能错题管理平台。以「留白 + 细边框」分层替代阴影，降低视觉噪音，让复习本身成为界面焦点。</p>
+    <div class="ds-hero__meta">
+      <span class="rec-tag rec-tag--blue">Vue3</span>
+      <span class="rec-tag rec-tag--green">FastAPI</span>
+      <span class="rec-tag rec-tag--orange">PaddleOCR</span>
+      <span class="rec-tag rec-tag--purple">DeepSeek</span>
+      <span class="rec-tag rec-tag--indigo">SM-2 算法</span>
+    </div>
+  </section>
+
+  <!-- 设计原则 -->
+  <section class="ds-section" id="principle">
+    <div class="ds-section__head">
+      <h2><span class="idx">0</span>设计原则</h2>
+      <p>整套系统的四条核心原则，所有组件与页面都以此为判据。</p>
+    </div>
+    <div class="ds-grid ds-grid--2">
+      <div class="principle">
+        <div class="principle__icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3z"/><path d="M3 9h18M9 3v18"/></svg>
+        </div>
+        <div>
+          <h3>留白与细边框分层</h3>
+          <p>不使用投影。层级靠「灰底 #F5F5F7 → 白卡 #FFFFFF → 1px 边框 #E5E5EA」三层堆叠实现，界面轻盈通透。</p>
+        </div>
+      </div>
+      <div class="principle">
+        <div class="principle__icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        </div>
+        <div>
+          <h3>8px 栅格体系</h3>
+          <p>所有尺寸、间距、圆角均为 4 的倍数，保证横向与纵向的节奏统一，降低开发沟通成本。</p>
+        </div>
+      </div>
+      <div class="principle">
+        <div class="principle__icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <div>
+          <h3>信息密度适中</h3>
+          <p>面向学生长时间使用，正文 14px / 行高 1.6，避免信息过载，保证复习不疲劳。</p>
+        </div>
+      </div>
+      <div class="principle">
+        <div class="principle__icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+        <div>
+          <h3>色彩克制，语义先行</h3>
+          <p>主色仅用于关键操作与选中态；8 种学科色只用于标签/图标/强调线（8% 浅底 + 色字），禁止大面积铺色。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 色彩 -->
+  <section class="ds-section" id="color">
+    <div class="ds-section__head">
+      <h2><span class="idx">1</span>色彩规范</h2>
+      <p>点击色板可复制 Hex 值。色彩分层为：品牌主色 → 中性色 → 语义色 → 业务色 → 学科分类色。</p>
+    </div>
+    <div class="ds-card">
+
+      <div class="color-group-title">品牌主色</div>
+      <div class="ds-grid ds-grid--3">
+        <div class="swatch" data-hex="#007AFF">
+          <div class="swatch__color" style="background:#007AFF"><span class="hex-flag">复制</span></div>
+          <div class="swatch__info"><div class="swatch__name">Primary <span class="swatch__hex">#007AFF</span></div><div class="swatch__desc">主色 · 关键操作 / 选中态 / 链接</div></div>
+        </div>
+        <div class="swatch" data-hex="#0066D6">
+          <div class="swatch__color" style="background:#0066D6"><span class="hex-flag">复制</span></div>
+          <div class="swatch__info"><div class="swatch__name">Primary Hover <span class="swatch__hex">#0066D6</span></div><div class="swatch__desc">悬停态</div></div>
+        </div>
+        <div class="swatch" data-hex="#0051A8">
+          <div class="swatch__color" style="background:#0051A8"><span class="hex-flag">复制</span></div>
+          <div class="swatch__info"><div class="swatch__name">Primary Active <span class="swatch__hex">#0051A8</span></div><div class="swatch__desc">按压态</div></div>
+        </div>
+      </div>
+
+      <div class="color-group-title">中性色 · 背景 / 边框</div>
+      <div class="ds-grid ds-grid--4">
+        <div class="swatch" data-hex="#F5F5F7">
+          <div class="swatch__color" style="background:#F5F5F7;border-bottom:1px solid #E5E5EA"><span class="hex-flag">复制</span></div>
+          <div class="swatch__info"><div class="swatch__name">Page BG <span class="swatch__hex">#F5F5F7</span></div><div class="swatch__desc">页面背景</div></div>
+        </div>
+        <div class="swatch" data-hex="#FFFFFF">
+          <div class="swatch__color" style="background:#FFFFFF;border-bottom:1px solid #E5E5EA"><span class="hex-flag">复制</span></div>
+          <div class="swatch__info"><div class="swatch__name">Card <span class="swatch__hex">#FFFFFF</span></div><div class="swatch__desc">卡片 / 输入框背景</div></div>
+        </div>
+        <div class="swatch" data-hex="#E5E5EA">
+          <div class="swatch__color" style="background:#E5E5EA"><span class="hex-flag">复制</span></div>
+          <div class="swatch__info"><div class="swatch__name">Border <span class="swatch__hex">#E5E5EA</span></div><div class="swatch__desc">常规描边</div></div>
+        </div>
+        <div class="swatch" data-hex="#D1D1D6">
+          <div class="swatch__color" style="background:#D1D1D6"><span class="hex-flag">复制</span></div>
+          <div class="swatch__info"><div class="swatch__name">Border Strong <span class="swatch__hex">#D1D1D6</span></div><div class="swatch__desc">强调描边 / hover</div></div>
+        </div>
+      </div>
+
+      <div class="color-group-title">文字层级</div>
+      <div class="ds-grid ds-grid--3">
+        <div class="swatch" data-hex="#1D1D1F">
+          <div class="swatch__color" style="background:#1D1D1F"><span class="hex-flag">复制</span></div>
+          <div class="swatch__info"><div class="swatch__name">Text Primary <span class="swatch__hex">#1D1D1F</span></div><div class="swatch__desc">标题 / 正文主要文字</div></div>
+        </div>
+        <div class="swatch" data-hex="#6E6E73">
+          <div class="swatch__color" style="background:#6E6E73"><span class="hex-flag">复制</span></div>
+          <div class="swatch__info"><div class="swatch__name">Text Secondary <span class="swatch__hex">#6E6E73</span></div><div class="swatch__desc">辅助说明 / 次要文字</div></div>
+        </div>
+        <div class="swatch" data-hex="#AEAEB2">
+          <div class="swatch__color" style="background:#AEAEB2"><span class="hex-flag">复制</span></div>
+          <div class="swatch__info"><div class="swatch__name">Text Tertiary <span class="swatch__hex">#AEAEB2</span></div><div class="swatch__desc">占位符 / 禁用 / 弱化信息</div></div>
+        </div>
+      </div>
+
+      <div class="color-group-title">语义色</div>
+      <div class="ds-grid ds-grid--3">
+        <div class="swatch" data-hex="#34C759">
+          <div class="swatch__color" style="background:#34C759"><span class="hex-flag">复制</span></div>
+          <div class="swatch__info"><div class="swatch__name">Success <span class="swatch__hex">#34C759</span></div><div class="swatch__desc">答对 / 已掌握 / 完成</div></div>
+        </div>
+        <div class="swatch" data-hex="#FF9500">
+          <div class="swatch__color" style="background:#FF9500"><span class="hex-flag">复制</span></div>
+          <div class="swatch__info"><div class="swatch__name">Warning <span class="swatch__hex">#FF9500</span></div><div class="swatch__desc">待复习 / 提醒 / 即将到期</div></div>
+        </div>
+        <div class="swatch" data-hex="#FF3B30">
+          <div class="swatch__color" style="background:#FF3B30"><span class="hex-flag">复制</span></div>
+          <div class="swatch__info"><div class="swatch__name">Error <span class="swatch__hex">#FF3B30</span></div><div class="swatch__desc">答错 / 删除 / 失败</div></div>
+        </div>
+      </div>
+
+      <div class="color-group-title">业务语义 · 题目 / 解析区标识</div>
+      <div class="ds-grid ds-grid--2">
+        <div class="swatch" data-hex="#3B82F6">
+          <div class="swatch__color" style="background:#3B82F6"><span class="hex-flag">复制</span></div>
+          <div class="swatch__info"><div class="swatch__name">Question <span class="swatch__hex">#3B82F6</span></div><div class="swatch__desc">题干区标识线 / 标签</div></div>
+        </div>
+        <div class="swatch" data-hex="#10B981">
+          <div class="swatch__color" style="background:#10B981"><span class="hex-flag">复制</span></div>
+          <div class="swatch__info"><div class="swatch__name">Solution <span class="swatch__hex">#10B981</span></div><div class="swatch__desc">AI 解析区标识线 / 标签</div></div>
+        </div>
+      </div>
+
+      <div class="color-group-title">学科分类色 · 8 色错题本</div>
+      <div class="ds-grid ds-grid--4">
+        <div class="swatch" data-hex="#007AFF"><div class="swatch__color" style="background:#007AFF"><span class="hex-flag">复制</span></div><div class="swatch__info"><div class="swatch__name">数学 <span class="swatch__hex">#007AFF</span></div></div></div>
+        <div class="swatch" data-hex="#34C759"><div class="swatch__color" style="background:#34C759"><span class="hex-flag">复制</span></div><div class="swatch__info"><div class="swatch__name">英语 <span class="swatch__hex">#34C759</span></div></div></div>
+        <div class="swatch" data-hex="#FF9500"><div class="swatch__color" style="background:#FF9500"><span class="hex-flag">复制</span></div><div class="swatch__info"><div class="swatch__name">物理 <span class="swatch__hex">#FF9500</span></div></div></div>
+        <div class="swatch" data-hex="#AF52DE"><div class="swatch__color" style="background:#AF52DE"><span class="hex-flag">复制</span></div><div class="swatch__info"><div class="swatch__name">化学 <span class="swatch__hex">#AF52DE</span></div></div></div>
+        <div class="swatch" data-hex="#FF2D55"><div class="swatch__color" style="background:#FF2D55"><span class="hex-flag">复制</span></div><div class="swatch__info"><div class="swatch__name">生物 <span class="swatch__hex">#FF2D55</span></div></div></div>
+        <div class="swatch" data-hex="#5AC8FA"><div class="swatch__color" style="background:#5AC8FA"><span class="hex-flag">复制</span></div><div class="swatch__info"><div class="swatch__name">地理 <span class="swatch__hex">#5AC8FA</span></div></div></div>
+        <div class="swatch" data-hex="#FFCC00"><div class="swatch__color" style="background:#FFCC00"><span class="hex-flag">复制</span></div><div class="swatch__info"><div class="swatch__name">历史 <span class="swatch__hex">#FFCC00</span></div></div></div>
+        <div class="swatch" data-hex="#5856D6"><div class="swatch__color" style="background:#5856D6"><span class="hex-flag">复制</span></div><div class="swatch__info"><div class="swatch__name">政治 <span class="swatch__hex">#5856D6</span></div></div></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 字体 -->
+  <section class="ds-section" id="type">
+    <div class="ds-section__head">
+      <h2><span class="idx">2</span>字体规范</h2>
+      <p>字体栈 PingFang SC（回退钉钉进步体）优先，数字统一使用等宽数字（tabular-nums）保证表格对齐。</p>
+    </div>
+    <div class="ds-card">
+      <div class="type-row">
+        <span class="type-row__label">Display</span>
+        <div class="type-row__sample" style="font-size:28px;font-weight:600;line-height:1.3">错题本工作台</div>
+        <span class="type-row__spec">28px / 600 / 1.3</span>
+      </div>
+      <div class="type-row">
+        <span class="type-row__label">H1 · 页面标题</span>
+        <div class="type-row__sample" style="font-size:28px;font-weight:600;line-height:1.3">今日复习计划</div>
+        <span class="type-row__spec">28px / 600 / 1.3</span>
+      </div>
+      <div class="type-row">
+        <span class="type-row__label">H2 · 区块标题</span>
+        <div class="type-row__sample" style="font-size:20px;font-weight:600;line-height:1.3">高频易错知识点</div>
+        <span class="type-row__spec">20px / 600 / 1.3</span>
+      </div>
+      <div class="type-row">
+        <span class="type-row__label">H3 · 卡片标题</span>
+        <div class="type-row__sample" style="font-size:16px;font-weight:500;line-height:1.4">二次函数求最值</div>
+        <span class="type-row__spec">16px / 500 / 1.4</span>
+      </div>
+      <div class="type-row">
+        <span class="type-row__label">Body · 正文</span>
+        <div class="type-row__sample" style="font-size:14px;font-weight:400;line-height:1.6">已知 f(x) = x² - 4x + 3，求其在区间 [0, 3] 上的最大值与最小值。</div>
+        <span class="type-row__spec">14px / 400 / 1.6</span>
+      </div>
+      <div class="type-row">
+        <span class="type-row__label">Caption · 辅助</span>
+        <div class="type-row__sample" style="font-size:12px;font-weight:400;line-height:1.5;color:var(--color-text-secondary)">数学 · 二次函数 · 3 天前录入 · 复习次数 2</div>
+        <span class="type-row__spec">12px / 400 / 1.5</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 间距 -->
+  <section class="ds-section" id="space">
+    <div class="ds-section__head">
+      <h2><span class="idx">3</span>间距规范</h2>
+      <p>基于 8px 栅格，全部间距为 4 的倍数。视觉条长度与像素值成正比。</p>
+    </div>
+    <div class="ds-card">
+      <div class="space-row"><span class="space-row__label">xs</span><div class="space-row__bar" style="width:4px"></div><span class="space-row__val">4px · 图标与文字最小间距</span></div>
+      <div class="space-row"><span class="space-row__label">sm</span><div class="space-row__bar" style="width:8px"></div><span class="space-row__val">8px · 标签内 / 紧凑元素间距</span></div>
+      <div class="space-row"><span class="space-row__label">md</span><div class="space-row__bar" style="width:12px"></div><span class="space-row__val">12px · 表单字段 / 列表项间距</span></div>
+      <div class="space-row"><span class="space-row__label">lg</span><div class="space-row__bar" style="width:16px"></div><span class="space-row__val">16px · 卡片内边距 / 默认间距</span></div>
+      <div class="space-row"><span class="space-row__label">xl</span><div class="space-row__bar" style="width:24px"></div><span class="space-row__val">24px · 区块间距</span></div>
+      <div class="space-row"><span class="space-row__label">2xl</span><div class="space-row__bar" style="width:32px"></div><span class="space-row__val">32px · 页面级分区间距</span></div>
+    </div>
+  </section>
+
+  <!-- 圆角 -->
+  <section class="ds-section" id="radius">
+    <div class="ds-section__head">
+      <h2><span class="idx">4</span>圆角规范</h2>
+      <p>圆角克制统一，随组件体积递进，塑造温和而专业的观感。</p>
+    </div>
+    <div class="ds-card">
+      <div class="radius-row">
+        <div class="radius-row__shape" style="border-radius:6px"></div>
+        <div class="radius-row__meta"><div class="radius-row__name">Tag · 标签 / 角标</div><div class="radius-row__desc">学科标签、状态标签、小型徽标</div></div>
+        <span class="radius-row__val">6px</span>
+      </div>
+      <div class="radius-row">
+        <div class="radius-row__shape" style="border-radius:8px"></div>
+        <div class="radius-row__meta"><div class="radius-row__name">Btn / Input · 按钮与输入框</div><div class="radius-row__desc">按钮、输入框、下拉选择器</div></div>
+        <span class="radius-row__val">8px</span>
+      </div>
+      <div class="radius-row">
+        <div class="radius-row__shape" style="border-radius:12px"></div>
+        <div class="radius-row__meta"><div class="radius-row__name">Card · 卡片 / 面板 / 弹窗</div><div class="radius-row__desc">卡片、图表容器、模态框</div></div>
+        <span class="radius-row__val">12px</span>
+      </div>
+      <div class="radius-row">
+        <div class="radius-row__shape" style="border-radius:50%;width:56px;height:56px"></div>
+        <div class="radius-row__meta"><div class="radius-row__name">Round · 头像 / 圆形图标</div><div class="radius-row__desc">用户头像、圆形操作按钮</div></div>
+        <span class="radius-row__val">50%</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 组件 -->
+  <section class="ds-section" id="component">
+    <div class="ds-section__head">
+      <h2><span class="idx">5</span>组件规范</h2>
+      <p>核心组件及其完整交互态。所有可交互元素均具备 hover / active / focus / disabled 态。</p>
+    </div>
+    <div class="ds-card">
+
+      <!-- 按钮 -->
+      <div class="comp-block">
+        <div class="comp-block__title">按钮 Button</div>
+        <div class="comp-block__desc">高度 36px（大号 44px / 小号 28px），内边距 0 16px，圆角 8px，字号 14px / 500。</div>
+        <div class="comp-row">
+          <span class="comp-row__label">主按钮</span>
+          <button class="rec-btn rec-btn--primary">开始复习</button>
+          <button class="rec-btn rec-btn--primary rec-btn--lg">开始复习（大）</button>
+          <button class="rec-btn rec-btn--primary rec-btn--sm">保存（小）</button>
+        </div>
+        <div class="comp-row">
+          <span class="comp-row__label">次按钮</span>
+          <button class="rec-btn">导出 PDF</button>
+          <button class="rec-btn rec-btn--lg">导出 Markdown（大）</button>
+          <button class="rec-btn rec-btn--sm">重拍（小）</button>
+        </div>
+        <div class="comp-row">
+          <span class="comp-row__label">危险 / 禁用</span>
+          <button class="rec-btn rec-btn--danger">删除错题</button>
+          <button class="rec-btn" disabled>已禁用</button>
+          <button class="rec-btn rec-btn--primary" disabled>已禁用</button>
+        </div>
+      </div>
+
+      <!-- 标签 -->
+      <div class="comp-block">
+        <div class="comp-block__title">标签 Tag</div>
+        <div class="comp-block__desc">高度 20px，圆角 6px，字号 12px。8% 浅底 + 色字，仅用于学科/状态标识。</div>
+        <div class="comp-row">
+          <span class="comp-row__label">学科色</span>
+          <span class="rec-tag rec-tag--blue">数学</span>
+          <span class="rec-tag rec-tag--green">英语</span>
+          <span class="rec-tag rec-tag--orange">物理</span>
+          <span class="rec-tag rec-tag--purple">化学</span>
+          <span class="rec-tag rec-tag--pink">生物</span>
+          <span class="rec-tag rec-tag--cyan">地理</span>
+          <span class="rec-tag rec-tag--amber">历史</span>
+          <span class="rec-tag rec-tag--indigo">政治</span>
+        </div>
+        <div class="comp-row">
+          <span class="comp-row__label">状态 / 业务</span>
+          <span class="rec-tag rec-tag--success">已掌握</span>
+          <span class="rec-tag rec-tag--error">易错</span>
+          <span class="rec-tag rec-tag--question">题目区</span>
+          <span class="rec-tag rec-tag--solution">解析区</span>
+        </div>
+      </div>
+
+      <!-- 输入框 -->
+      <div class="comp-block">
+        <div class="comp-block__title">输入框 Input</div>
+        <div class="comp-block__desc">高度 36px，圆角 8px。聚焦时仅允许出现 3px 主色光晕（可访问性）。</div>
+        <div class="comp-row">
+          <span class="comp-row__label">默认 / 聚焦 / 错误</span>
+          <input class="rec-input" placeholder="搜索错题、知识点…">
+          <input class="rec-input" placeholder="聚焦态（点击查看）">
+          <input class="rec-input rec-input--error" placeholder="学科不能为空" value="错误示例">
+        </div>
+      </div>
+
+      <!-- 卡片 -->
+      <div class="comp-block">
+        <div class="comp-block__title">卡片 Card</div>
+        <div class="comp-block__desc">白底 + 1px 边框 #E5E5EA + 12px 圆角，内边距 16px 24px。选中态边框变主色。</div>
+        <div class="ds-grid ds-grid--3">
+          <div class="rec-card">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+              <span class="rec-tag rec-tag--blue">数学</span>
+              <span class="rec-tag rec-tag--error">易错</span>
+            </div>
+            <div class="rec-card__title">二次函数最值问题</div>
+            <div class="rec-card__desc">混淆顶点公式与区间端点取值，导致最值判断错误。</div>
+          </div>
+          <div class="rec-card rec-card--active">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+              <span class="rec-tag rec-tag--green">英语</span>
+              <span class="rec-tag rec-tag--success">已掌握</span>
+            </div>
+            <div class="rec-card__title">非谓语动词（选中态）</div>
+            <div class="rec-card__desc">边框变主色 #007AFF，表示当前选中。</div>
+          </div>
+          <div class="rec-card">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+              <span class="rec-tag rec-tag--orange">物理</span>
+            </div>
+            <div class="rec-card__title">牛顿第二定律受力分析</div>
+            <div class="rec-card__desc">漏掉摩擦力方向，整体隔离法混用。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 上传区 -->
+      <div class="comp-block">
+        <div class="comp-block__title">上传区 Upload</div>
+        <div class="comp-block__desc">虚线边框 + 灰底，悬停时边框与文字变主色。</div>
+        <div class="rec-upload">
+          <div class="rec-upload__icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
+          </div>
+          <div style="font-size:14px;font-weight:500;">拍照 / 截图 / 拖拽图片上传错题</div>
+          <div style="font-size:12px;margin-top:4px;">支持 JPG / PNG，AI 自动识别学科与知识点</div>
+        </div>
+      </div>
+
+      <!-- 进度条 -->
+      <div class="comp-block">
+        <div class="comp-block__title">进度条 Progress</div>
+        <div class="comp-block__desc">高度 6px，胶囊圆角。用于复习进度、识别进度等。</div>
+        <div class="comp-row" style="align-items:flex-start;flex-direction:column;gap:12px;">
+          <div style="display:flex;align-items:center;gap:12px;width:100%;">
+            <span class="comp-row__label">今日复习</span>
+            <div class="rec-progress" style="max-width:360px"><div class="rec-progress__bar" style="width:60%"></div></div>
+            <span style="font-size:12px;color:var(--color-text-secondary);font-variant-numeric:tabular-nums;">6 / 10 题</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;width:100%;">
+            <span class="comp-row__label">识别进度</span>
+            <div class="rec-progress" style="max-width:360px"><div class="rec-progress__bar" style="width:100%"></div></div>
+            <span style="font-size:12px;color:var(--color-success);font-variant-numeric:tabular-nums;">完成</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 开关 -->
+      <div class="comp-block">
+        <div class="comp-block__title">开关 Switch</div>
+        <div class="comp-block__desc">40 × 24px，开启为语义成功色。</div>
+        <div class="comp-row">
+          <span class="comp-row__label">交互示例</span>
+          <button class="rec-switch rec-switch--on" id="switchDemo" aria-label="切换"></button>
+          <span style="font-size:13px;color:var(--color-text-secondary);">点击开关切换状态（仅演示）</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 布局 -->
+  <section class="ds-section" id="layout">
+    <div class="ds-section__head">
+      <h2><span class="idx">6</span>页面布局规范</h2>
+      <p>标准应用框架：左侧 240px 固定导航 + 顶部 56px 栏 + 内容区。错题详情页采用双栏（题干 / AI 解析）。</p>
+    </div>
+    <div class="layout-demo">
+      <div class="layout-demo__body">
+        <div class="layout-demo__sidebar">
+          <div class="layout-demo__sideitem layout-demo__sideitem--active">● 工作台</div>
+          <div class="layout-demo__sideitem">○ 错题本</div>
+          <div class="layout-demo__sideitem">○ 复习计划</div>
+          <div class="layout-demo__sideitem">○ 数据看板</div>
+          <div class="layout-demo__sideitem">○ AI 对话</div>
+          <div class="layout-demo__sideitem">○ 我的</div>
+        </div>
+        <div class="layout-demo__main">
+          <div class="layout-demo__topbar">
+            <div style="font-size:13px;font-weight:500;">工作台</div>
+            <div class="layout-demo__search"></div>
+            <div style="width:28px;height:28px;border-radius:50%;background:var(--color-primary-bg);"></div>
+          </div>
+          <div class="layout-demo__content">
+            <div class="layout-demo__cell"><div class="layout-demo__cell-bar layout-demo__cell-bar--blue" style="width:40%"></div><div class="layout-demo__cell-bar layout-demo__cell-bar--w80"></div><div class="layout-demo__cell-bar layout-demo__cell-bar--w60"></div></div>
+            <div class="layout-demo__cell"><div class="layout-demo__cell-bar layout-demo__cell-bar--blue" style="width:40%"></div><div class="layout-demo__cell-bar layout-demo__cell-bar--w60"></div><div class="layout-demo__cell-bar layout-demo__cell-bar--w80"></div></div>
+            <div class="layout-demo__cell"><div class="layout-demo__cell-bar layout-demo__cell-bar--blue" style="width:40%"></div><div class="layout-demo__cell-bar layout-demo__cell-bar--w80"></div><div class="layout-demo__cell-bar layout-demo__cell-bar--w60"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:13px;color:var(--color-text-secondary);margin-top:12px;">
+      布局要点：内容区最大宽度 1200px 居中；卡片间距 16px；双栏详情页左侧题干区用 <span style="color:var(--color-question);font-weight:500;">#3B82F6</span> 标识线，右侧 AI 解析区用 <span style="color:var(--color-solution);font-weight:500;">#10B981</span> 标识线。
+    </p>
+  </section>
+
+  <!-- 响应式 -->
+  <section class="ds-section" id="responsive">
+    <div class="ds-section__head">
+      <h2><span class="idx">7</span>响应式规范</h2>
+      <p>四个断点，从桌面三列到移动端底部 Tab，复习作答页任何尺寸下均单列居中（max-width 720px）。</p>
+    </div>
+    <div class="ds-card" style="padding:0;overflow:hidden;">
+      <table class="breakpoint-table">
+        <thead>
+          <tr><th>断点</th><th>布局行为</th><th>关键调整</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>≥ 1200px</code></td>
+            <td>完整桌面布局</td>
+            <td>侧栏 240px + 顶栏 + 3~4 列卡片</td>
+          </tr>
+          <tr>
+            <td><code>992 – 1199px</code></td>
+            <td>窄桌面 / 平板横屏</td>
+            <td>卡片降为 2~3 列，内容区内边距收至 16px</td>
+          </tr>
+          <tr>
+            <td><code>768 – 991px</code></td>
+            <td>平板竖屏</td>
+            <td>侧栏收为 72px 图标栏，卡片 2 列</td>
+          </tr>
+          <tr>
+            <td><code>&lt; 768px</code></td>
+            <td>移动端</td>
+            <td>侧栏隐藏 → 汉堡菜单 + 抽屉；底部常驻 Tab（工作台/错题/复习/我的）；表格转卡片列表；搜索折叠为图标；「录入 / 开始复习」常驻底部</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+
+<!-- Toast -->
+<div class="ds-toast" id="toast">已复制 #007AFF</div>
+
+<script>
+// 点击色板复制 Hex
+document.querySelectorAll('.swatch').forEach(function(s){
+  s.addEventListener('click', function(){
+    var hex = s.getAttribute('data-hex');
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(hex).then(showToast, function(){ fallbackCopy(hex); });
+    } else {
+      fallbackCopy(hex);
+    }
+    function showToast(){
+      var t = document.getElementById('toast');
+      t.textContent = '已复制 ' + hex;
+      t.classList.add('ds-toast--show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(function(){ t.classList.remove('ds-toast--show'); }, 1500);
+    }
+    function fallbackCopy(text){
+      var ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); }catch(e){}
+      document.body.removeChild(ta); showToast();
+    }
+  });
+});
+
+// 开关演示
+document.getElementById('switchDemo').addEventListener('click', function(){
+  this.classList.toggle('rec-switch--on');
+});
+</script>
+</body>
+</html>

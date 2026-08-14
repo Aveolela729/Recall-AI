@@ -1,0 +1,21 @@
+# Recall AI 智能错题本 - 后端依赖
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+sqlalchemy==2.0.36
+pydantic==2.10.4
+pydantic-settings==2.7.0
+python-multipart==0.0.20
+httpx==0.28.1
+
+# 大模型（DeepSeek，兼容 OpenAI SDK）
+openai==1.59.6
+
+# 向量数据库
+chromadb==0.5.23
+
+# OCR（PaddleOCR-VL，需 paddlepaddle）
+# paddlepaddle==3.0.0
+# paddleocr==3.0.0
+
+# PDF 生成
+reportlab==4.2.5

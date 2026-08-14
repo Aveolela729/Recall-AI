@@ -1,0 +1,33 @@
+# 依赖与构建产物
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/node_modules/.vite/
+*.local
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+backend/.venv/
+backend/__pycache__/
+backend/app/**/__pycache__/
+
+# 运行时数据与密钥
+backend/.env
+backend/recall.db
+backend/chroma_data/
+*.db
+*.sqlite3
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 日志
+*.log
+npm-debug.log*
+vite.config.ts.timestamp-*.mjs

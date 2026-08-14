@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* 品牌主色 */
+  --color-primary: #007aff;
+  --color-primary-hover: #0066d6;
+  --color-primary-active: #0051a8;
+  --color-primary-bg: rgba(0, 122, 255, 0.08);
+
+  /* 背景与边框 */
+  --color-bg-page: #f5f5f7;
+  --color-bg-card: #ffffff;
+  --color-bg-muted: #f5f5f7;
+  --color-border: #e5e5ea;
+  --color-border-strong: #d1d1d6;
+
+  /* 文字 */
+  --color-text-primary: #1d1d1f;
+  --color-text-secondary: #6e6e73;
+  --color-text-tertiary: #aeaeb2;
+  --color-text-on-primary: #ffffff;
+
+  /* 语义色 */
+  --color-success: #34c759;
+  --color-warning: #ff9500;
+  --color-error: #ff3b30;
+
+  /* 业务语义 */
+  --color-question: #3b82f6;
+  --color-solution: #10b981;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: 'PingFang SC', 'DingTalk JinBuTi', 'SF Pro SC', -apple-system,
+    sans-serif;
+  color: var(--color-text-primary);
+  background: var(--color-bg-page);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* 数字统一使用等宽数字 */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 细滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-tertiary);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
